@@ -1,14 +1,15 @@
 ---
 import type { CollectionEntry } from "astro:content";
 
-export interface Props {
-  submissions: CollectionEntry<"submissions">[];
+interface Props {
+    submissions: CollectionEntry<"submissions">[];
 }
 
 const { submissions } = Astro.props;
+const BASE = import.meta.env.BASE_URL;
 ---
 
 <pre>{submissions.length === 0 && <i>none yet...</i>}{
-  submissions.map(({ slug, data }) => (
-    <>-{" "}<a href={`./${slug}/`}>{data.title}</a> by {data.creatorLink ? <a href={data.creatorLink}>{data.creator}</a> : data.creator}<br /></>
+  submissions.map(({ id, data }) => (
+    <>-{" "}<a href={`${BASE}submissions/${id}/`}>{data.title}</a> by {data.creatorLink ? <a href={data.creatorLink}>{data.creator}</a> : data.creator}<br /></>
   ))}</pre>

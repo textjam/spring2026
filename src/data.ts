@@ -1,6 +1,7 @@
 export const intlOptions = {
   month: "long",
   day: "numeric",
+  timeZone: "UTC",
 } as const;
 
-export const devlogNames = ["ethan", "jacks", "keeblog", "vlad", "nit", "arafat"];
+export const devlogNames = ["example"];

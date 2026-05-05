@@ -1,29 +1,26 @@
 ---
-import { getCollection, getEntryBySlug } from "astro:content";
+import { getCollection, render } from "astro:content";
 import { intlOptions } from "../../data";
 import PageLayout from "../../layouts/PageLayout.astro";
 
 export async function getStaticPaths() {
-  const news = await getCollection("submissions");
-  return news.map(({ slug }) => ({ params: { slug } }));
+  const submissions = await getCollection("submissions");
+  return submissions.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }
 
-const { slug } = Astro.params;
+const { entry } = Astro.props;
 const {
-  render,
-  data: {
-    title,
-    creator,
-    creatorLink,
-    using,
-    githubLink,
-    itchioLink,
-    devlogPrefix,
-    wip,
-    example,
-  },
-} = (await getEntryBySlug("submissions", slug!))!;
-const { Content } = await render();
+  title,
+  creator,
+  creatorLink,
+  using,
+  githubLink,
+  itchioLink,
+  devlogPrefix,
+  wip,
+  example,
+} = entry.data;
+const { Content } = await render(entry);
 
 const getDevlogs = async () => {
   if (devlogPrefix) {
@@ -36,7 +33,7 @@ const getDevlogs = async () => {
 const devlogs = await getDevlogs();
 ---
 
-<PageLayout title={`${title} - textjam winter2023 submission`}>
+<PageLayout title={`${title} - textjam spring2026 submission`}>
   {
     example && (
       <>
@@ -91,13 +88,13 @@ const devlogs = await getDevlogs();
         devlogs
         {devlogs
           .sort((a, b) => (a.data.date > b.data.date ? -1 : 1))
-          .map(({ slug: devlogSlug, data }) => (
+          .map(({ id: devlogId, data }) => (
             <p>
               -{" "}
               {`${new Intl.DateTimeFormat("en-US", intlOptions)
                 .format(data.date)
                 .toLowerCase()},`}
-              <a href={`../../devlogs/${devlogSlug}/`}>{data.title}</a>
+              <a href={`${import.meta.env.BASE_URL}devlogs/${devlogId}/`}>{data.title}</a>
             </p>
           ))}
         <div class="spacing" />

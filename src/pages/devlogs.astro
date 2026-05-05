@@ -11,12 +11,12 @@ const devLogs = await Promise.all(
 );
 ---
 
-<PageLayout title="textjam winter2023 - devlogs">
+<PageLayout title="textjam spring2026 - devlogs">
   <pre>devlogs
 
 want a devlog of your own here?,
-checkout <a href="../how-to-create-a-devlog/">how to create a devlog</a>
+checkout <a href={`${import.meta.env.BASE_URL}how-to-create-a-devlog/`}>how to create a devlog</a>
 
-{devLogs.map(({name, logs}) => <>- {name}<br />{logs.sort((a, b) => a.data.date > b.data.date ? -1 : 1).map(({ slug, data }) => <>  - {new Intl.DateTimeFormat('en-US', intlOptions).format(data.date).toLowerCase()}, <a href={`./${slug}/`}>{data.title}</a><br /></>)}&#10;</>)}
-<a href="../feeds/">feeds</a></pre>
+{devLogs.map(({name, logs}) => <>- {name}<br />{logs.sort((a, b) => a.data.date > b.data.date ? -1 : 1).map(({ id, data }) => <>  - {new Intl.DateTimeFormat('en-US', intlOptions).format(data.date).toLowerCase()}, <a href={`${import.meta.env.BASE_URL}devlogs/${id}/`}>{data.title}</a><br /></>)}&#10;</>)}
+<a href={`${import.meta.env.BASE_URL}feeds/`}>feeds</a></pre>
 </PageLayout>

@@ -1,11 +1,20 @@
 ---
+import { getCollection } from "astro:content";
+import { intlOptions } from "../data";
 import PageLayout from "../layouts/PageLayout.astro";
+
+const updates = await getCollection("updates", ({ data }) => !data.draft);
+const latest = updates.sort((a, b) => (a.data.date > b.data.date ? -1 : 1))[0];
 ---
 
-<PageLayout title="textjam winter2023 - about">
-  <pre>a text-based thing jam
+<PageLayout title="textjam spring2026 - about">
+    <pre>a text-based thing jam
 
--&gt; <a href="https://discord.gg/m2VDZSqQwE">join us on our discord</a> &lt;-
+-&gt; <a href="http://discord.ctsnl.ca/">join us on the cts-nl discord</a> &lt;-
+
+---
+
+{latest && <>latest: <a href={`${import.meta.env.BASE_URL}updates/${latest.id}/`}>{latest.data.title}</a>, {new Intl.DateTimeFormat("en-US", intlOptions).format(latest.data.date).toLowerCase()}</>}
 
 ---
 
@@ -25,11 +34,6 @@ FAQ
   - <a href="https://www.nethack.org/">NetHack</a>
   - <a href="http://www.bay12games.com/dwarves/">Dwarf Fortress</a>
   - <a href="https://en.wikipedia.org/wiki/Zork">Zork</a>
-
-  and, some examples made by some of of organizers
-
-  - <a href="./submissions/example-blascii/">BLASCII</a>
-  - <a href="./submissions/example-urists-quest/">Urist's Quest</a>
 
   basically anything related to <a href="https://en.wikipedia.org/wiki/Interactive_fiction">'interactive fiction'</a>,
   but also anything limited to a terminal / text screen that
@@ -59,9 +63,9 @@ FAQ
 </details>
 
 <details><summary> how do i send in my submission?</summary>
-  we have a dedicated page, <a href="./how-to-submit/">how to submit</a>
+  we have a dedicated page, <a href={`${import.meta.env.BASE_URL}how-to-submit/`}>how to submit</a>
 
-  checkout the <a href="./submissions/">submissions</a> section to see some example
+  checkout the <a href={`${import.meta.env.BASE_URL}submissions/`}>submissions</a> section to see some example
   submissions, alongside any work in progress or finished
   submissions
 </details>
@@ -79,23 +83,13 @@ FAQ
 
 <details><summary> why is the jam so long!</summary>
   for those that want a lot of time to build something
-  large over a 3 week timespan, they can, but if someone
+  large over a month-long timespan, they can, but if someone
   only wants to take a weekend to bang something together,
-  they'll have 3 weekends to pick from to participate
-</details>
-
-<details><summary> will there be a theme?</summary>
-  starting out we will keep this specific jam themeless,
-  but depending on how this goes, future jams might have
-  a theme to them
+  they'll have plenty of weekends to pick from to participate
 </details>
 
 <details><summary> who is this open to?</summary>
   anyone!
-
-  the organizations / entities we are partnered
-  with are more for advertising / awareness purposes
-  anyone is welcome to participate :)
 </details>
 
 <details><summary> i have an existing project i want to add onto, can i?</summary>
@@ -123,7 +117,7 @@ FAQ
 </details>
 
 <details><summary> i have more questions! where do i ask them?</summary>
-  there is a dedicated <a href="https://discord.gg/YZ8jGajaf7">channel in the discord, #questions</a>
+  there is a dedicated channel in the <a href="http://discord.ctsnl.ca/">cts-nl discord</a>
   or, if you are an email person, feel free to reach out
   to me@jackharrhy.com</details>
 </pre>

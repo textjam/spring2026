@@ -1,24 +1,20 @@
 ---
-import { getCollection, getEntryBySlug } from "astro:content";
+import { getCollection, render } from "astro:content";
 import { intlOptions } from "../../data";
 import PageLayout from "../../layouts/PageLayout.astro";
 
 export async function getStaticPaths() {
-  const news = await getCollection("devlogs");
-  return news.map(({ slug }) => ({ params: { slug } }));
+  const devlogs = await getCollection("devlogs");
+  return devlogs.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }
 
-const { slug } = Astro.params;
-const {
-  id,
-  render,
-  data: { title, date },
-} = (await getEntryBySlug("devlogs", slug!))!;
-const { Content } = await render();
+const { entry } = Astro.props;
+const { title, date } = entry.data;
+const { Content } = await render(entry);
 ---
 
 <PageLayout
-  title={`${title} - ${id.split("/")[0]} devlog - textjam winter2023`}
+  title={`${title} - ${entry.id.split("/")[0]} devlog - textjam spring2026`}
 >
   <p>{title}</p>
   <i

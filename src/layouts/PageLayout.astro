@@ -1,7 +1,7 @@
 ---
 import Layout from "./Layout.astro";
 
-export interface Props {
+interface Props {
   title: string;
 }
 
@@ -12,16 +12,15 @@ const BASE = import.meta.env.BASE_URL;
 
 <Layout title={title}>
   <main>
-    <pre>textjam winter2023
-march 13th -&gt; april 3rd
-<a href="https://muncompsci.ca/">muncs</a> x <a href="https://ctsnl.ca/">ctsnl</a> x <a href="https://www.meetup.com/ndevmeetup/">ndev</a> x <a href="https://discord.gg/FvecdsXnkB">munc²</a>
+    <pre>textjam spring2026
+may 8th -&gt; june 7th
 
 <a href={BASE}>about</a>  <a href={`${BASE}updates/`}>updates</a>  <a href={`${BASE}submissions/`}>submissions</a>  <a href={`${BASE}devlogs/`}>devlogs</a>
 ------------------------------------
 </pre><slot
     /><pre>
 ------------------------
-<a href="https://github.com/textjam/winter2023">edit this site on github</a></pre>
+<a href="https://github.com/textjam/spring2026">edit this site on github</a></pre>
   </main>
 </Layout>
 

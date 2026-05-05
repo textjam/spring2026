@@ -4,23 +4,23 @@ import SubmissionsList from "../components/SubmissionsList.astro";
 import PageLayout from "../layouts/PageLayout.astro";
 
 const finalSubmissions = await getCollection(
-  "submissions",
-  ({ data }) => data.example === false && data.wip === false
+    "submissions",
+    ({ data }) => data.example === false && data.wip === false,
 );
 const wipSubmissions = await getCollection(
-  "submissions",
-  ({ data }) => data.wip === true
+    "submissions",
+    ({ data }) => data.wip === true,
 );
 const exampleSubmissions = await getCollection(
-  "submissions",
-  ({ data }) => data.example === true
+    "submissions",
+    ({ data }) => data.example === true,
 );
 ---
 
-<PageLayout title="textjam winter2023 - submissions">
-  <pre>submissions
+<PageLayout title="textjam spring2026 - submissions">
+    <pre>submissions
 
-unsure how to submit?, checkout <a href="../how-to-submit/">how to submit</a>
+unsure how to submit?, checkout <a href={`${import.meta.env.BASE_URL}how-to-submit/`}>how to submit</a>
 
 
 final submissions
@@ -31,5 +31,5 @@ work-in-progress submissions
 
 example submissions
 <SubmissionsList submissions={exampleSubmissions} />
-<a href="../feeds/">feeds</a></pre>
+<a href={`${import.meta.env.BASE_URL}feeds/`}>feeds</a></pre>
 </PageLayout>
