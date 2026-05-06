@@ -1,8 +1,9 @@
 import { defineCollection, z } from "astro:content";
 import { glob } from "astro/loaders";
+import { txt } from "./loaders/txt";
 
 const submissionsCollection = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/submissions" }),
+  loader: txt({ base: "./src/content/submissions" }),
   schema: z.object({
     title: z.string(),
     creator: z.string(),
@@ -18,7 +19,7 @@ const submissionsCollection = defineCollection({
 });
 
 const updatesCollection = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/updates" }),
+  loader: txt({ base: "./src/content/updates" }),
   schema: z.object({
     title: z.string(),
     date: z.coerce.date(),
@@ -27,7 +28,7 @@ const updatesCollection = defineCollection({
 });
 
 const devlogsCollection = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/devlogs" }),
+  loader: txt({ base: "./src/content/devlogs" }),
   schema: z.object({
     title: z.string(),
     date: z.coerce.date(),

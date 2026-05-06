@@ -1,0 +1,18 @@
+---
+date: 2026-05-08
+title: start of the spring2026 textjam!
+draft: true
+---
+may 8th is here, which means textjam is on the go!
+
+head over to the [cts-nl discord](http://discord.ctsnl.ca/) if you haven't
+joined yet
+
+the jam runs from may 8th through june 7th, so you've
+got a full month to build something text-based
+
+check out the [how to submit](/spring2026/how-to-submit/) page when you're ready to
+share what you've been working on, and if you want to
+document your journey, set up a [devlog](/spring2026/how-to-create-a-devlog/)
+
+have fun!

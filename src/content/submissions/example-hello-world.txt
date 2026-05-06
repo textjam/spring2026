@@ -5,11 +5,11 @@ creatorLink: https://github.com/yourusername
 using:
   - Python
 githubLink: https://github.com/yourusername/hello-world
+devlogPrefix: example
 example: true
 updated: 2026-05-08
 ---
-
-<pre>this is an example submission to show what one looks like
+this is an example submission to show what one looks like
 
 it can be as simple as:
 
@@ -18,4 +18,4 @@ it can be as simple as:
 
 or as complex as you want!
 
-describe your project here, what it does, how to run it, etc.</pre>
+describe your project here, what it does, how to run it, etc.

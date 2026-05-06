@@ -6,10 +6,20 @@ import PageLayout from "../layouts/PageLayout.astro";
   <pre>how to create a devlog
 
 - fork <a href="https://github.com/textjam/spring2026">the repository for this website</a>
-- create a new folder under /src/content/devlogs with the name of your devlog
-- create a file in that folder, your first devlog
-- add the name of you folder to the devlogNames list in src/data.ts
-- ensure that file has a title and date property
-- head to your submission (if no submission create that first), and add a 'devlogPrefix' property in the frontmatter
-- after your first two prs, feel free to ask for write permission to this repository so you can create devlogs without having to go through the pr process each time</pre>
+- create a new folder under /src/content/devlogs/ with your name
+- create a .txt file in that folder, your first devlog entry
+- the file needs frontmatter at the top with a title and date:
+
+    ---
+    title: hello world
+    date: 2026-05-08
+    ---
+    your devlog content goes here
+
+- that's it! the site picks up new .txt files automatically
+- if you have a submission, add a 'devlogPrefix' property
+  to its frontmatter so the two get linked together
+- submit a pr to the repo, and after your first two prs,
+  feel free to ask for write permission so you can post
+  devlogs without going through the pr process each time</pre>
 </PageLayout>

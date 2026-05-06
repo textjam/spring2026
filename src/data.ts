@@ -3,5 +3,3 @@ export const intlOptions = {
   day: "numeric",
   timeZone: "UTC",
 } as const;
-
-export const devlogNames = ["example"];
