@@ -8,6 +8,14 @@ interface Props {
 const { title } = Astro.props;
 
 const BASE = import.meta.env.BASE_URL;
+const path = Astro.url.pathname.replace(BASE, "").split("/")[0];
+
+const nav = [
+  { label: "about", href: BASE, match: "" },
+  { label: "updates", href: `${BASE}updates/`, match: "updates" },
+  { label: "submissions", href: `${BASE}submissions/`, match: "submissions" },
+  { label: "devlogs", href: `${BASE}devlogs/`, match: "devlogs" },
+];
 ---
 
 <Layout title={title}>
@@ -15,7 +23,7 @@ const BASE = import.meta.env.BASE_URL;
     <pre>textjam spring2026
 may 8th -&gt; june 7th
 
-<a href={BASE}>about</a>  <a href={`${BASE}updates/`}>updates</a>  <a href={`${BASE}submissions/`}>submissions</a>  <a href={`${BASE}devlogs/`}>devlogs</a>
+{nav.map((item, i) => <>{i > 0 && "  "}{path === item.match ? <>[<a href={item.href}>{item.label}</a>]</> : <a href={item.href}>{item.label}</a>}</>)}
 ------------------------------------
 </pre><slot
     /><pre>

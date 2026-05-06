@@ -1,64 +1,75 @@
 ---
 interface Props {
-  title: string;
+    title: string;
 }
 
 const { title } = Astro.props;
 const BASE = import.meta.env.BASE_URL;
 ---
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/png" href={`${BASE}favicon.png`} />
-    <meta name="generator" content={Astro.generator} />
-    <title>{title}</title>
-  </head>
-  <body>
-    <slot />
-  </body>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width" />
+        <link rel="icon" type="image/png" href={`${BASE}favicon.png`} />
+        <meta name="generator" content={Astro.generator} />
+        <title>{title}</title>
+    </head>
+    <body>
+        <slot />
+    </body>
 </html>
 <style is:global>
-  * {
-    box-sizing: border-box;
-  }
-  :root {
-    --bg: black;
-    --fg: white;
-    --link: rgb(164 171 255);
-    font-size: 24px;
-  }
-  html {
-    font-family: Menlo, Monaco, Lucida Console, Liberation Mono,
-      DejaVu Sans Mono, Bitstream Vera Sans Mono, Courier New, monospace;
-    background-color: var(--bg);
-    color: var(--fg);
-  }
-  body {
-    margin: 0;
-  }
+    * {
+        box-sizing: border-box;
+    }
+    :root {
+        --bg: black;
+        --fg: white;
+        --link: rgb(164 171 255);
+        font-size: 24px;
+    }
+    html {
+        font-family:
+            Menlo,
+            Monaco,
+            Lucida Console,
+            Liberation Mono,
+            DejaVu Sans Mono,
+            Bitstream Vera Sans Mono,
+            Courier New,
+            monospace;
+        background-color: var(--bg);
+        color: var(--fg);
+    }
+    body {
+        margin: 0;
+    }
 
-  html,
-  body {
-    height: 100%;
-  }
+    html,
+    body {
+        height: 100%;
+    }
 
-  a {
-    color: var(--link);
-  }
+    a {
+        color: var(--link);
+    }
 
-  pre {
-    margin: 0.35rem 0;
-    white-space: pre-wrap;
-  }
+    pre {
+        margin: 0.35rem 0;
+        white-space: pre-wrap;
+    }
 
-  .low-opacity {
-    opacity: 0.4;
-  }
+    .low-opacity {
+        opacity: 0.4;
+    }
 
-  p {
-    margin: 0.2rem 0;
-  }
+    p {
+        margin: 0.2rem 0;
+    }
+
+    summary {
+        cursor: pointer;
+    }
 </style>

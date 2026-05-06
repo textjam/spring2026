@@ -58,22 +58,24 @@ function parseFrontmatter(content: string): {
 }
 
 function renderTxt(body: string): string {
-  return body
-    // links: [text](url) -> <a href="url">text</a>
-    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>')
-    // bold+italic: ***text*** or ___text___
-    .replace(/\*{3}([^*]+)\*{3}/g, "<b><i>$1</i></b>")
-    .replace(/_{3}([^_]+)_{3}/g, "<b><i>$1</i></b>")
-    // bold: **text** or __text__
-    .replace(/\*{2}([^*]+)\*{2}/g, "<b>$1</b>")
-    .replace(/_{2}([^_]+)_{2}/g, "<b>$1</b>")
-    // italic: *text* or _text_ (but not inside URLs or already-processed HTML)
-    .replace(/(?<![a-zA-Z0-9/])\*([^*]+)\*(?![a-zA-Z0-9])/g, "<i>$1</i>")
-    .replace(/(?<![a-zA-Z0-9/])_([^_]+)_(?![a-zA-Z0-9])/g, "<i>$1</i>")
-    // headers: # text -> <b>text</b> (at start of line)
-    .replace(/^#{3}\s+(.+)$/gm, "<b>$1</b>")
-    .replace(/^#{2}\s+(.+)$/gm, "<b>$1</b>")
-    .replace(/^#{1}\s+(.+)$/gm, "<b>$1</b>");
+  return (
+    body
+      // links: [text](url) -> <a href="url">text</a>
+      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>')
+      // bold+italic: ***text*** or ___text___
+      .replace(/\*{3}([^*]+)\*{3}/g, "<b><i>$1</i></b>")
+      .replace(/_{3}([^_]+)_{3}/g, "<b><i>$1</i></b>")
+      // bold: **text** or __text__
+      .replace(/\*{2}([^*]+)\*{2}/g, "<b>$1</b>")
+      .replace(/_{2}([^_]+)_{2}/g, "<b>$1</b>")
+      // italic: *text* or _text_ (but not inside URLs or already-processed HTML)
+      .replace(/(?<![a-zA-Z0-9/])\*([^*]+)\*(?![a-zA-Z0-9])/g, "<i>$1</i>")
+      .replace(/(?<![a-zA-Z0-9/])_([^_]+)_(?![a-zA-Z0-9])/g, "<i>$1</i>")
+      // headers: # text -> <b>text</b> (at start of line)
+      .replace(/^#{3}\s+(.+)$/gm, "<b>$1</b>")
+      .replace(/^#{2}\s+(.+)$/gm, "<b>$1</b>")
+      .replace(/^#{1}\s+(.+)$/gm, "<b>$1</b>")
+  );
 }
 
 async function walkDir(dir: string): Promise<string[]> {
@@ -142,25 +144,19 @@ export function txt(options: TxtLoaderOptions): Loader {
         watcher.add(baseDir);
 
         watcher.on("change", async (changedPath) => {
-          if (!changedPath.startsWith(baseDir) || !changedPath.endsWith(".txt"))
-            return;
+          if (!changedPath.startsWith(baseDir) || !changedPath.endsWith(".txt")) return;
           logger.info(`Reloading ${relative(baseDir, changedPath)}`);
           await syncFile(changedPath);
         });
 
         watcher.on("add", async (addedPath) => {
-          if (!addedPath.startsWith(baseDir) || !addedPath.endsWith(".txt"))
-            return;
+          if (!addedPath.startsWith(baseDir) || !addedPath.endsWith(".txt")) return;
           logger.info(`New file ${relative(baseDir, addedPath)}`);
           await syncFile(addedPath);
         });
 
         watcher.on("unlink", (removedPath) => {
-          if (
-            !removedPath.startsWith(baseDir) ||
-            !removedPath.endsWith(".txt")
-          )
-            return;
+          if (!removedPath.startsWith(baseDir) || !removedPath.endsWith(".txt")) return;
           const id = fileToIdMap.get(removedPath);
           if (id) {
             logger.info(`Removed ${relative(baseDir, removedPath)}`);
