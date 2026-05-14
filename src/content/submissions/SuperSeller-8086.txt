@@ -1,0 +1,18 @@
+---
+title: SuperSeller 8086
+creator: Thomas Butyn
+creatorLink: https://ballrollergames.com
+using:
+  - HTML
+  - CSS
+  - JavaScript
+githubLink: https://github.com/thomasbutyn/SuperSeller8086
+updated: 2026-05-14
+---
+Buy low, sell high. SuperSeller 8086 is a high-energy trading simulator where you claw your way to financial freedom one trade at a time.
+
+Grow your empire, then spend your hard-earned cash on the finer things: a plant, a lava lamp, a chandelier, a butler — even a girlfriend for your butler. 
+
+Retire surrounded by your loyal staff and a hoard of prized possessions, then screenshot your final stats and show the world what you built.
+
+Play it at www.ballrollergames.com/superseller8086
